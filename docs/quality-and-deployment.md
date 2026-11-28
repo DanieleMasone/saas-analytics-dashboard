@@ -50,14 +50,30 @@ The published artifact contains:
 
 ## CI Flow
 
-Pull requests run validation but do not deploy. Pushes to `master` and manual dispatches run the same validation path, then publish to GitHub Pages.
+Pull requests, pushes to `master`, and manual dispatches run the same validation path. Only pushes and dispatches on `master` deploy to GitHub Pages.
 
 The workflow:
 
-1. Checks out the repository and sets up Node from `package.json`.
+1. Checks out the repository without persisting credentials and sets up Node from `package.json`.
 2. Installs dependencies with `npm ci`.
 3. Runs typecheck, lint, coverage, a production build, Playwright e2e tests including the guide, and TypeDoc generation.
 4. Builds the static Pages export containing the dashboard and User Guide routes.
 5. Copies `docs/reference/` to `out/reference/` and `coverage/` to `out/coverage/`.
-6. Uploads the Pages artifact with `.nojekyll` preserved.
-7. Deploys the artifact to the `github-pages` environment on `master`.
+6. Validates the assembled artifact on every run. A missing entry point, invalid coverage summary, or broken local reference fails the build before upload.
+7. Uploads the Pages artifact with `.nojekyll` preserved and deploys to the `github-pages` environment on `master` only.
+
+The build job has read-only repository access. The deployment job grants Pages write and OIDC token permissions for the official Pages action.
+
+### Verify The Artifact Locally
+
+Run `npm run test:coverage`, `npm run docs`, and `npm run build:pages` with the Pages variables above. Assemble the reports as in step 5, then run `node scripts/verify-pages.mjs` from the repository root. It checks the application and report entry points, their local links and assets, the repository base path, and the coverage summary against the same Vitest output. Playwright continues to cover browser behavior on the production server.
+
+### Security Maintenance
+
+Review `npm audit` for the full dependency tree and `npm audit --omit=dev` for production dependencies. GitHub Pages serves static files, while build tooling and local server mode still execute dependencies. Review advisory severity and applicability during manual maintenance. Deployment does not depend on a live npm audit response.
+
+Review secret scanning and dependency findings under the repository's Security and quality tab. Owners can enable read-only dependency alerts under Settings > Advanced Security after verifying the dependency graph is enabled. Keep automatic security updates and version updates disabled.
+
+CodeQL is not configured. Its JavaScript and TypeScript data-flow queries would complement ESLint, but a separate scan and alert triage are deferred for the static, mock-data dashboard. The existing hosted deployment status and pre-upload artifact check provide release evidence without a second browser suite or a propagation-sensitive post-deploy gate.
+
+Dependencies and Actions versions are maintained manually, without scheduled checks or automatic update pull requests. Official Actions currently use major tags, which can move to newer releases. Review upstream releases when changing those references.

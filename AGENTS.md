@@ -79,10 +79,12 @@ Pay attention to deprecations and conventions for the installed Next.js version.
 - Use `package.json` `engines` as the CI Node.js source of truth.
 - Use `npm ci` in CI and keep npm caching tied to `package-lock.json` through `actions/setup-node`.
 - Pull requests should run validation but must not deploy to GitHub Pages.
-- Pushes to `master` and manual dispatches may deploy after all validation succeeds.
+- Only pushes to `master` and manual dispatches on `master` may deploy after all validation succeeds.
 - Keep Pages deployment on the official `configure-pages`, `upload-pages-artifact`, and `deploy-pages` flow.
 - Keep Pages permissions minimal: repository contents read for validation, and `pages: write` plus `id-token: write` only where deployment needs them.
 - Keep coverage and TypeDoc reports copied into the Pages artifact after `npm run build:pages`.
+- Run `node scripts/verify-pages.mjs` after assembling the Pages artifact and before uploading it.
+- Maintain dependency and GitHub Actions versions manually. Do not add automated update mechanisms or schedules.
 - Preserve `out/.nojekyll` in the uploaded Pages artifact so Next.js `_next` assets are served correctly.
 
 ## Documentation Policy
