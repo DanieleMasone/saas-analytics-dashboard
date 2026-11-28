@@ -57,6 +57,7 @@ Pay attention to deprecations and conventions for the installed Next.js version.
 - Use `npm outdated` to inspect available updates before changing dependency versions.
 - Prefer patch and minor updates when compatibility is clear.
 - Do not blindly upgrade major versions. Read release notes or migration notes first, then verify the affected framework, library, and tooling behavior.
+- Keep `engines.node` bounded to the supported Node.js 24 LTS major. A major change requires an explicit compatibility review and full CI validation; do not let CI adopt a new major implicitly.
 - Use `npm install <package>@<version>` or `npm install <package>@latest` only after compatibility is checked.
 - Update `package-lock.json` intentionally with dependency changes.
 - When `package.json` changes dependency, engine, or package-manager behavior, verify whether `package-lock.json` must change and run `npm ci` before finishing. Commit any required lockfile update with the manifest change.

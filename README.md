@@ -27,13 +27,13 @@ It demonstrates a product-like Next.js frontend with focused workspaces, typed d
 
 Next.js App Router, React, TypeScript, TanStack Query, Tailwind CSS, Recharts, Lucide React, Vitest, Testing Library, Playwright, TypeDoc, GitHub Actions, and GitHub Pages.
 
-Exact dependency and runtime versions are declared in `package.json` and `package-lock.json`.
+`package.json` declares supported runtime ranges, and `package-lock.json` records the resolved dependencies.
 
 ## Quick Start
 
 Requirements:
 
-- Node.js version declared in `package.json` `engines`
+- Node.js 24 LTS (see `package.json` `engines` for the minimum version)
 - npm version declared in `package.json` `engines`
 
 ```bash

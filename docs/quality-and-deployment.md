@@ -1,6 +1,6 @@
 # Quality And Deployment
 
-The project keeps quality gates explicit and repeatable through npm scripts. Exact tool versions are declared in `package.json` and locked in `package-lock.json`.
+The project keeps quality gates explicit and repeatable through npm scripts. `package.json` declares supported runtimes and tooling requirements; `package-lock.json` records resolved dependency versions.
 
 ## Local Quality Gates
 
@@ -54,7 +54,7 @@ Pull requests, pushes to `master`, and manual dispatches run the same validation
 
 The workflow:
 
-1. Checks out the repository without persisting credentials and sets up Node from `package.json`.
+1. Checks out the repository without persisting credentials. `actions/setup-node` resolves Node.js from `package.json` (`engines.node`), which allows Node.js 24 LTS updates without adopting a newer major.
 2. Installs dependencies with `npm ci`.
 3. Runs typecheck, lint, coverage, a production build, Playwright e2e tests including the guide, and TypeDoc generation.
 4. Builds the static Pages export containing the dashboard and User Guide routes.
